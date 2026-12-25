@@ -30,14 +30,14 @@ docker exec -it shard2 mongosh --port 27018
 > exit()
 ```
 
-Добавленяем шарды в кластер и 
+Добавленяем шарды в кластер
 ```shell
 docker exec -it mongos_router mongosh --port 27017
 
 > sh.addShard("shard1/shard1:27018")
 > sh.addShard("shard2/shard2:27018")
 
-// Настройка шардирования коллекции.
+// Настройка шардирования коллекции
 
 > sh.enableSharding("somedb");
 > sh.shardCollection("somedb.helloDoc", { "name" : "hashed" } )
