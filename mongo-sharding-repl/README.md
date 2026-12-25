@@ -14,14 +14,14 @@ docker compose up -d
 ./scripts/mongo-init-configSrv.sh
 ```
 
-Инициализация шарды
+Инициализация шардов
 
 ```shell
 ./scripts/mongo-init-shard.sh shard1 27018
 ./scripts/mongo-init-shard.sh shard2 27018
 ```
 
-Добавленяем шарды в кластер 
+Добавляем шарды в кластер 
 ```shell
 ./scripts/mongo-add-shard.sh shard1 27018
 ./scripts/mongo-add-shard.sh shard2 27018
