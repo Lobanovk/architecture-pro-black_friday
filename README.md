@@ -2,10 +2,36 @@
 
 ## Как запустить
 
+Перейти в директорию mongo-sharding-repl
 Запускаем mongodb и приложение
 
 ```shell
 docker compose up -d
+```
+
+Инициализируем Config Server
+
+```shell
+./scripts/mongo-init-configSrv.sh
+```
+
+Инициализация шардов
+
+```shell
+./scripts/mongo-init-shard.sh shard1 27018
+./scripts/mongo-init-shard.sh shard2 27018
+```
+
+Добавляем шарды в кластер 
+```shell
+./scripts/mongo-add-shard.sh shard1 27018
+./scripts/mongo-add-shard.sh shard2 27018
+```
+
+Настройка шардирования коллекции
+
+```shell
+./scripts/mongo-enable-sharding.sh
 ```
 
 Заполняем mongodb данными
